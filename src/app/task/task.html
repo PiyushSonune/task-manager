@@ -1,0 +1,41 @@
+<div [class.dark]="isDark" [class.light]="!isDark" class="app-bg">
+
+  <div class="container">
+
+    <button class="theme-toggle" (click)="toggleTheme()">
+      {{ isDark ? '☀ Light' : '🌙 Dark' }}
+    </button>
+
+    <h1>✨ Smart Task Manager</h1>
+
+    <div class="input-section">
+      <input [(ngModel)]="newTask" placeholder="What needs to be done?" />
+      <button (click)="addTask()">Add</button>
+    </div>
+
+    <div class="filters">
+      <button (click)="filter='all'" [class.active]="filter==='all'">All</button>
+      <button (click)="filter='completed'" [class.active]="filter==='completed'">Completed</button>
+      <button (click)="filter='pending'" [class.active]="filter==='pending'">Pending</button>
+    </div>
+
+    <ul>
+      <li *ngFor="let task of filteredTasks; let i = index">
+        <span 
+          [class.completed]="task.completed"
+          (click)="toggleTask(task)"
+        >
+          {{ task.title }}
+        </span>
+
+        <button class="delete-btn" (click)="deleteTask(i)">✖</button>
+      </li>
+    </ul>
+
+    <p *ngIf="tasks.length === 0" class="empty">
+      🚀 No tasks yet. Stay productive!
+    </p>
+
+  </div>
+
+</div>
